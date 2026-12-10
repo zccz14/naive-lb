@@ -29,12 +29,13 @@ NormAI 仍然不做任何协议转换，它只是把请求转发到这里。
 ## 部署
 
 ```bash
-npx wrangler deploy
-npx wrangler secret put NAIVE_API_KEY     # sk-nv-…
-npx wrangler secret put GATEWAY_TOKEN     # NormAI 侧的 api_key 填这个
+pnpm install
+pnpm deploy
+pnpm exec cf workers secrets update NAIVE_API_KEY --type secret_text   # sk-nv-…
+pnpm exec cf workers secrets update GATEWAY_TOKEN --type secret_text   # NormAI 侧的 api_key 填这个
 ```
 
-`NAIVE_BASE` 在 `wrangler.toml` 的 `[vars]` 里，默认 `https://api.naive.ai/v1`。
+`NAIVE_BASE` 在 `cloudflare.config.ts` 的 `worker.env` 里，默认 `https://api.naive.ai/v1`。合并进 `main` 后由 GitHub Actions 自动构建并部署。
 
 ## 自测
 
